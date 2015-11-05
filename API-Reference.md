@@ -7,16 +7,16 @@ As an alternative to this documentation, you can a live test the API by starting
 # Authentication
 All API calls must be authenticated using an API key header. An API key must be generated using the _repl_:
 
-`
+```
 x-api-key: abcde-efhd-dhdhdh-jdkdld
-`
+```
 
 # Content type
 All requests and responses are in JSON format. All requests must specify the corresponding content type header:
 
-`
+```
 content-type: application/json
-`
+```
 
 # Resources
 The API is organized around resources, which you can consume using HTTP. It leverages HTTP response codes to communicate state about each request.
@@ -25,19 +25,21 @@ The API is organized around resources, which you can consume using HTTP. It leve
 
 ### POST /users/registration
 
-`json
+```json
 {
   "username": "string",
   "template-1": "string",
   "template-2": "string",
   "identification": "string"
 }
-`
+```
 #### Response
-`200 OK`
+```
+200 OK
+```
 
-`json
-
+```json
 {
   "username": "string"
-}`
+}
+```
