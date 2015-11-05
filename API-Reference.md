@@ -106,3 +106,65 @@ Authenticates a user by its registered identification and biometric template.
   "time": "string"
 }
 ```
+
+### POST /users/retraining/by-identification
+Retrains an user biometric template by its identification.
+
+```json
+{
+  "identification": "string",
+  "template": "string"
+}
+```
+
+#### Response
+```
+200 OK
+```
+
+```json
+{
+  "username": "string"
+}
+```
+
+### POST /users/retraining/by-username
+Retrains an user biometric template by its username.
+
+```json
+{
+  "username": "string",
+  "template": "string"
+}
+```
+
+#### Response
+```
+200 OK
+```
+
+```json
+{
+  "username": "string"
+}
+```
+
+## Accounts query
+### GET /users/[username]
+Checks whether a username is registered in the service where _[username]_ is the registered username being queried.
+
+#### Response
+```
+200 OK
+```
+
+```json
+{
+  "username": "string",
+  "created": "2015-11-05T22:39:18.680Z",
+  "last_updated": "2015-11-05T22:39:18.681Z",
+  "is_active": 0,
+  "is_locked": 0,
+  "identification": "string"
+}
+```
