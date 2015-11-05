@@ -18,12 +18,27 @@ All requests and responses are in JSON format. All requests must specify the cor
 content-type: application/json
 ```
 
+# Response codes
+The service uses HTTP response codes to tell whether the request was successful or returned an error. 
+
+HTTP code  | Description
+------------- | -------------
+200  | The request was successful.
+201  | The request was created.
+400  | Bad content format. The JSON format may be incorrectly formatted or is missing data.
+401  | Not authorized. The biometric template does not match the database.
+404  | Not found. The requested resource (ie. user) was not found.
+500  | Server error. There is a problem in the server side.
+
+Data schema for each resource, including errors, can be found in the Swagger documentation.
+
 # Resources
 The API is organized around resources, which you can consume using HTTP. It leverages HTTP response codes to communicate state about each request.
 
 ## Registration
 
 ### POST /users/registration
+Registers a new user account.
 
 ```json
 {
@@ -33,6 +48,7 @@ The API is organized around resources, which you can consume using HTTP. It leve
   "identification": "string"
 }
 ```
+
 #### Response
 ```
 200 OK
@@ -41,5 +57,52 @@ The API is organized around resources, which you can consume using HTTP. It leve
 ```json
 {
   "username": "string"
+}
+```
+## Authentication
+
+### POST /users/authentication/by-username
+Authenticates a user by its registered username and biometric template.
+
+```json
+{
+  "username": "string",
+  "template": "string"
+}
+```
+
+#### Response
+```
+200 OK
+```
+
+```json
+{
+  "result": true,
+  "username": "string",
+  "time": "string"
+}
+```
+
+### POST /users/authentication/by-identification
+Authenticates a user by its registered identification and biometric template.
+
+```json
+{
+  "identification": "string",
+  "template": "string"
+}
+```
+
+#### Response
+```
+200 OK
+```
+
+```json
+{
+  "result": true,
+  "username": "string",
+  "time": "string"
 }
 ```
