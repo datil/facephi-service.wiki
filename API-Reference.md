@@ -8,14 +8,14 @@ As an alternative to this documentation, you can a live test the API by starting
 All API calls must be authenticated using an API key header. An API key must be generated using the _repl_:
 
 `
-**x-api-key**: abcde-efhd-dhdhdh-jdkdld
+x-api-key: abcde-efhd-dhdhdh-jdkdld
 `
 
 # Content type
 All requests and responses are in JSON format. All requests must specify the corresponding content type header:
 
 `
-**content-type**: application/json
+content-type: application/json
 `
 
 # Resources
